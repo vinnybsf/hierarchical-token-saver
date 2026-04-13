@@ -1,0 +1,45 @@
+# Local VPS configuration for Sub-manager and Workers.
+# Both tiers share the same endpoint by default (DeepSeek Coder 1.3B).
+# You can point them at different endpoints if you scale up.
+
+local_llm:
+  # OpenAI-compatible endpoint (vLLM, Ollama, LM Studio, TGI, llama.cpp server)
+  base_url: "http://YOUR_VPS_IP:8000/v1"
+  api_key: "not-needed-for-local"      # set if your proxy requires one
+  model: "deepseek-coder-1.3b-instruct"
+  timeout_s: 120
+  max_tokens: 1024
+  temperature: 0.2
+
+submanager:
+  # Sub-manager uses the same local LLM but with different sampling
+  model: "deepseek-coder-1.3b-instruct"
+  max_tokens: 1536
+  temperature: 0.1    # lower: QA should be deterministic
+  max_qa_retries: 2   # per worker output
+
+workers:
+  pool_size: 3              # parallel workers per dispatch
+  max_retries_per_worker: 2
+  model: "deepseek-coder-1.3b-instruct"
+  max_tokens: 1024
+  temperature: 0.3
+
+orchestrator:
+  max_manager_rejection_cycles: 3
+  log_dir: "./logs"
+  save_intermediate_artifacts: true
+
+# Paid LLM credentials (env vars are preferred; these are fallbacks)
+paid_llm_credentials:
+  anthropic_api_key_env: "ANTHROPIC_API_KEY"
+  openai_api_key_env:    "OPENAI_API_KEY"
+  google_api_key_env:    "GOOGLE_API_KEY"
+  mistral_api_key_env:   "MISTRAL_API_KEY"
+
+# Approximate pricing (USD per 1M tokens) for savings reports — update as needed
+pricing_usd_per_mtok:
+  anthropic/claude-opus-4-6:   { input: 15.00, output: 75.00 }
+  anthropic/claude-sonnet-4-6: { input: 3.00,  output: 15.00 }
+  openai/gpt-4o:               { input: 2.50,  output: 10.00 }
+  local/deepseek-coder-1.3b:   { input: 0.00,  output: 0.00 }

@@ -1,0 +1,48 @@
+# Routing table: task_type -> paid LLM used by the Manager tier.
+# Override per-run with: --manager-model provider/model
+#
+# Supported providers: anthropic, openai, google, mistral, custom_openai_compatible
+# Add/remove rows freely. `default` is mandatory.
+
+code_refactor:
+  provider: anthropic
+  model: claude-opus-4-6
+  max_tokens: 2048
+  temperature: 0.2
+
+code_scaffold:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  max_tokens: 2048
+  temperature: 0.3
+
+research_synth:
+  provider: openai
+  model: gpt-4o
+  max_tokens: 2048
+  temperature: 0.4
+
+doc_drafting:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  max_tokens: 3000
+  temperature: 0.5
+
+data_analysis:
+  provider: openai
+  model: gpt-4o
+  max_tokens: 2048
+  temperature: 0.2
+
+cnc_process_doc:
+  # Industrial engineering / manufacturing doc generation
+  provider: anthropic
+  model: claude-opus-4-6
+  max_tokens: 3500
+  temperature: 0.3
+
+default:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  max_tokens: 2048
+  temperature: 0.3
